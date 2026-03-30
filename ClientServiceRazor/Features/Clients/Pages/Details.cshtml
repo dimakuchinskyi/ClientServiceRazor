@@ -1,0 +1,44 @@
+﻿@page "{id:guid}"
+@model ClientServiceRazor.Features.Clients.Pages.DetailsModel
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Client Details";
+}
+
+<h1>Client Details</h1>
+
+<a asp-page="/Features/Clients/Pages/Address" asp-route-clientId="@Model.Id">Manage Address</a>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div>
+        <label asp-for="NewClient.Surname"></label>
+        <input asp-for="NewClient.Surname" />
+        <span asp-validation-for="NewClient.Surname"></span>
+    </div>
+    <div>
+        <label asp-for="NewClient.FirstName"></label>
+        <input asp-for="NewClient.FirstName" />
+        <span asp-validation-for="NewClient.FirstName"></span>
+    </div>
+    <div>
+        <label asp-for="NewClient.Patronymic"></label>
+        <input asp-for="NewClient.Patronymic" />
+        <span asp-validation-for="NewClient.Patronymic"></span>
+    </div>
+    <div>
+        <label asp-for="NewClient.Email"></label>
+        <input asp-for="NewClient.Email" />
+        <span asp-validation-for="NewClient.Email"></span>
+    </div>
+    <div>
+        <label asp-for="NewClient.BirthDate"></label>
+        <input asp-for="NewClient.BirthDate" type="date" />
+        <span asp-validation-for="NewClient.BirthDate"></span>
+    </div>
+    <button type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

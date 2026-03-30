@@ -48,6 +48,7 @@
             <th>Patronymic</th>
             <th>Email</th>
             <th>BirthDate</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -59,6 +60,9 @@
             <td>@c.Patronymic</td>
             <td>@c.Email</td>
             <td>@(c.BirthDate?.ToString("yyyy-MM-dd") ?? "")</td>
+            <td>
+                <a asp-page="/Features/Clients/Pages/Details" asp-route-id="@c.Id">Details</a>
+            </td>
         </tr>
     }
     </tbody>

@@ -1,0 +1,71 @@
+﻿@page "{clientId:guid}"
+@model ClientServiceRazor.Features.Clients.Pages.AddressModel
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Client Address";
+}
+
+<h1>Client Address</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Address.ClientId" />
+
+    <div>
+        <label asp-for="Address.Country"></label>
+        <input asp-for="Address.Country" />
+        <span asp-validation-for="Address.Country"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Region"></label>
+        <input asp-for="Address.Region" />
+        <span asp-validation-for="Address.Region"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Area"></label>
+        <input asp-for="Address.Area" />
+        <span asp-validation-for="Address.Area"></span>
+    </div>
+    <div>
+        <label asp-for="Address.City"></label>
+        <input asp-for="Address.City" />
+        <span asp-validation-for="Address.City"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Street"></label>
+        <input asp-for="Address.Street" />
+        <span asp-validation-for="Address.Street"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Building"></label>
+        <input asp-for="Address.Building" />
+        <span asp-validation-for="Address.Building"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Apartment"></label>
+        <input asp-for="Address.Apartment" />
+        <span asp-validation-for="Address.Apartment"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Entrance"></label>
+        <input asp-for="Address.Entrance" />
+        <span asp-validation-for="Address.Entrance"></span>
+    </div>
+    <div>
+        <label asp-for="Address.Room"></label>
+        <input asp-for="Address.Room" />
+        <span asp-validation-for="Address.Room"></span>
+    </div>
+
+    <button type="submit">Save Address</button>
+</form>
+
+<form method="post" asp-page-handler="Delete">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="clientId" value="@Model.Address.ClientId" />
+    <button type="submit">Delete Address</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
